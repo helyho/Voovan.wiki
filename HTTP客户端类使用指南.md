@@ -32,7 +32,7 @@ public Header getHeader()
 ```java
 public HttpClient putParameters(String name,Object value)
 ```
- - 为HTTP设置请求参数，这里设置的参数会根据 GET/POST 等请求的规范自动附加到请求中。
+ - 为HTTP设置请求参数，这里设置的参数会根据 GET/POST(但不包括multipart/form-data请求) 等请求的规范自动附加到请求中。
  - ***name:***参数名
  - ***value:***参数值
 
@@ -41,4 +41,22 @@ public HttpClient putParameters(String name,Object value)
 public void addPart(Part part)
 ```
  - 类似Form 的 Actiong="POST" enctype="multipart/form-data"提交的请求
- - ***part:***`org.voovan.http.message.packet`对象封装了HTTP multipart请求
+ - ***part:***`org.voovan.http.message.packet.Part`对象封装了HTTP multipart请求,Part对象的有一个方便的构造函数:
+```java
+public Part(String name,String value)
+```
+   - ***name:*** 参数名
+   - ***value:*** 参数方法
+
+#####6.HTTP请求参数获取
+```java
+public Map<String,Object> getParameters()
+```
+ - 获取 HTTP 请求的所有参数集合
+
+#####7.HTTP请求发送
+```java
+public Response Connect() throws Exception
+```
+ - 发送HTTP请求
+ - 返回一个***Response对象***
