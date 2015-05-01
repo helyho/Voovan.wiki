@@ -57,7 +57,7 @@ HTTP服务配置类是一个Java BEAN.
 |characterSet               |默认字符集,默认 UTF-8 |public String getCharacterSet()<br>public void setCharacterSet(String host)|
 |sessionContainer           |Session 容器类,默认java.util.Hashtable |public String getSessionContainer()<br>public void setSessionContainer(String host)|
 |sessionTimeout             |Session 超时时间(m),默认30分钟 |public int getSessionTimeout()<br>public void setSessionTimeout(int host)|
-|keepAliveTimeout           |KeepAlive 超时时间(m),默认5分钟 |public int getkeepAliveTimeout()<br>public void sekeepAliveTimeout(int host)|
+|keepAliveTimeout           |KeepAlive 超时时间(m),默认5分钟 |public int getkeepAliveTimeout()<br>public void keepAliveTimeout(int host)|
 
 ####3.HTTP服务实现接口
 #####3.1接口路径
