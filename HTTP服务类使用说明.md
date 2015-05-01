@@ -97,5 +97,88 @@ public void onClose();
 ```
 - WebSocket关闭事件响应函数
 
-###三、代码举例:
+###二、HTTP Server使用举例
+```java
+//构造 HttpServer 对象
+HttpServer httpServer = HttpServer.newInstance();
+			
+//普通 GET 请求样例
+httpServer.get("/", (req, resp) -> {
+    //读取并再日志记录 Session 信息用于测试 Session 可用性。
+	if (req.getSession() != null && req.getSession().getAttributes("Time") != null) {
+		Logger.simple("Session saved time is: " + req.getSession().getAttributes("Time"));
+	}
+    //设置 Session
+	req.getSession().setAttribute("Time", TDateTime.now());
+    //输出
+    resp.write(fileContent);
+    resp.write("{"
+          + "\"Method\":\"PathGET\","
+          + "\"name\":\""+req.getParameter("name")+"\","
+          + "\"age\":\""+req.getParameter("age")+"\""
+       + "}");
+});
 
+//带路径参数的 GET 请求样例
+httpServer.get("/:name/:age", (req, resp) -> {
+    //读取并再日志记录 Session 信息用于测试 Session 可用性。
+    if (req.getSession() != null && req.getSession().getAttributes("Time") != null) {
+      Logger.simple("Session saved time is: " + req.getSession().getAttributes("Time"));
+    }
+    //设置 Session
+    req.getSession().setAttribute("Time", TDateTime.now());
+    resp.write(fileContent);
+    resp.write("{"
+          + "\"Method\":\"PathGET\","
+          + "\"name\":\""+req.getParameter("name")+"\","
+          + "\"age\":\""+req.getParameter("age")+"\""
+       + "}");
+});
+
+
+// 重定向 请求样例
+httpServer.get("/redirect", (req, resp) -> {
+	resp.redirct("http://www.baidu.com");
+});
+
+//POST 请求样例
+httpServer.post("/", (req, resp) -> {
+    //读取并再日志记录 Session 信息用于测试 Session 可用性。
+    if (req.getSession() != null && req.getSession().getAttributes("Time") != null) {
+      Logger.simple("Session saved time is: " + req.getSession().getAttributes("Time"));
+    }
+    //设置 Session
+    req.getSession().setAttribute("Time", TDateTime.now());
+    String contentType = req.header().get("Content-Type").split(";")[0];
+    resp.write("{"
+      		+ "\"Method\":\"PathGET\","
+      		+ "\"name\":\""+req.getParameter("name")+"\","
+      		+ "\"age\":\""+req.getParameter("age")+"\""
+       + "}");
+});
+
+//WebSocket请求样例
+httpServer.socket("/websocket", new WebSocketBizHandler() {
+	
+	@Override
+	public ByteBuffer onRecived(Map<String, String> params, ByteBuffer message) {
+		Logger.info(new String(message.array()));
+		String msg = "This is server message. Client message: \r\n\t\""+new String(message.array())+"\"";
+		return ByteBuffer.wrap(msg.getBytes());
+	}
+	
+	@Override
+	public void onOpen(Map<String, String> params) {
+		Logger.info("WebSocket connect!");
+	}
+	
+	@Override
+	public void onClose() {
+		Logger.info("WebSocket close!");
+		
+	}
+});
+
+//HttpServer服务启动
+httpServer.Serve();
+```
