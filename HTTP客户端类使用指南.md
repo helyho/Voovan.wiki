@@ -90,7 +90,7 @@ Logger.simple(response.body().toString());     //打印响应的内容
 HttpClient mpClient = new HttpClient("http://127.0.0.1:28080");
 mpClient.setMethod("POST");                     //设置请求方法 POST
 Part part = new Part("name","测试");             //构造Part对象用于为multipart的 POST 传递参数
-mpClient.addPart(part);		                //为HTTPClient设置 Part 对象
+mpClient.addPart(part);		                    //为HTTPClient设置 Part 对象
 Response response = mpClient.Connect();         //连接并获取请求
 Logger.simple(response.body().toString());      //打印响应的内容
 ```
