@@ -44,29 +44,58 @@ public void socket(String routeRegexPath, WebSocketBizHandler handler)
 ```java
 org.voovan.http.server.WebServerConfig
 ```
-是一个java bean类.
+#####2.2属性说明
+HTTP服务配置类是一个Java BEAN.
 具体的 bean 属性有:
 
-  |  包名                      | 名称           |
-  | -------------             |:-------------: |
-  | host                      | 服务器服务地址   |
-  | port                      | 服务器服务端口   |
-  | timeout                   | 连接超时时间(ms),默认30000 |
-  | contextPath               | 上下文路径,默认静态文件加载路径 |
-  | characterSet              | 默认字符集,默认 UTF-8 |
-  | sessionContainer          | Session 容器类,默认java.util.Hashtable |
-  | sessionTimeout            | Session 超时时间(m),默认30分钟 |
-  | keepAliveTimeout          | KeepAlive 超时时间(m),默认5分钟 |
+|  包名                      | 名称           | 函数      |
+| :-----------------------  |:------------- |:----------|
+|host                       |服务器服务地址   |public String getHost()<br>public void setHost(String host)|
+|port                       |服务器服务端口   |public int getPort()<br>public void setPort(int host)|
+|timeout                    |连接超时时间(ms),默认30000 |public int getTimeout()<br>public void setTimeout(int host)|
+|contextPath                |上下文路径,默认静态文件加载路径 |public String getContextPath()<br>public void setContextPath(String host)|
+|characterSet               |默认字符集,默认 UTF-8 |public String getCharacterSet()<br>public void setCharacterSet(String host)|
+|sessionContainer           |Session 容器类,默认java.util.Hashtable |public String getSessionContainer()<br>public void setSessionContainer(String host)|
+|sessionTimeout             |Session 超时时间(m),默认30分钟 |public int getSessionTimeout()<br>public void setSessionTimeout(int host)|
+|keepAliveTimeout           |KeepAlive 超时时间(m),默认5分钟 |public int getkeepAliveTimeout()<br>public void sekeepAliveTimeout(int host)|
 
-####3.HTTP服务实现类
-#####3.1类路径
+####3.HTTP服务实现接口
+#####3.1接口路径
 ```java
 org.voovan.http.server.HttpBizHandler
 ```
+#####3.2函数说明
+```java
+public void Process(HttpRequest request,HttpResponse response) throws Exception
+```
+- 业务请求会调用用户实现的这个类
+- ***request:*** HTTPServer 请求对象,对应的类`org.voovan.http.server.HttpRequest`。
+- ***response:*** HTTPServer 响应对象,对应的类`org.voovan.http.server.HttpResponse`。
 
-####4.WebSocket服务实现类
-#####4.1类路径
+####4.WebSocket服务实现接口
+#####4.1接口路径
 ```java
 org.voovan.http.server.websocket.WebSocketBizHandler
 ```
+
+#####3.2函数说明
+```java
+public void onOpen(Map<String, String> params);
+```
+- WebSocket连接事件响应函数
+- ***params:*** WebSocket 连接时的 HTTP 请求中的参数.
+
+```java
+public ByteBuffer onRecived(Map<String, String> params,ByteBuffer message);
+```
+- WebSocket接收消息事件响应函数
+- ***params:*** WebSocket 连接时的 HTTP 请求中的参数.
+- ***message:*** WebSocket 接收的消息缓冲字节.
+
+```java
+public void onClose();
+```
+- WebSocket关闭事件响应函数
+
+###三、代码举例:
 
