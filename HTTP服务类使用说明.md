@@ -80,13 +80,13 @@ org.voovan.http.server.websocket.WebSocketBizHandler
 
 #####3.2函数说明
 ```java
-public void onOpen(Map<String, String> params);
+public void onOpen(HttpRequest upgradeRequest);
 ```
 - WebSocket连接事件响应函数
 - ***params:*** WebSocket 连接时的 HTTP 请求中的参数.
 
 ```java
-public ByteBuffer onRecived(Map<String, String> params,ByteBuffer message);
+public ByteBuffer onRecived(HttpRequest upgradeRequest,ByteBuffer message);
 ```
 - WebSocket接收消息事件响应函数
 - ***params:*** WebSocket 连接时的 HTTP 请求中的参数.
@@ -161,14 +161,14 @@ httpServer.post("/", (req, resp) -> {
 httpServer.socket("/websocket", new WebSocketBizHandler() {
 	
 	@Override
-	public ByteBuffer onRecived(Map<String, String> params, ByteBuffer message) {
+	public ByteBuffer onRecived(HttpRequest upgradeRequest, ByteBuffer message) {
 		Logger.info(new String(message.array()));
 		String msg = "This is server message. Client message: \r\n\t\""+new String(message.array())+"\"";
 		return ByteBuffer.wrap(msg.getBytes());
 	}
 	
 	@Override
-	public void onOpen(Map<String, String> params) {
+	public void onOpen(HttpRequest upgradeRequest) {
 		Logger.info("WebSocket connect!");
 	}
 	
