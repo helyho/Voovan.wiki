@@ -41,7 +41,7 @@ public HttpClient putParameters(String name,Object value)
 public void addPart(Part part)
 ```
  - 类似Form 的 Actiong="POST" enctype="multipart/form-data"提交的请求。
- - ***part:***`org.voovan.http.message.packet.Part`对象封装了HTTP multipart请求,Part对象的有一个方便的构造函数:
+ - ***part:*** `org.voovan.http.message.packet.Part`对象封装了HTTP multipart请求,Part对象的有一个方便的构造函数:
 ```java
 public Part(String name,String value)
 ```
