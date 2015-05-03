@@ -48,7 +48,7 @@ org.voovan.http.server.WebServerConfig
 HTTP服务配置类是一个Java BEAN.
 具体的 bean 属性有:
 
-|  包名                      | 名称           | 函数      |
+|  属性                      | 说明           |  BEAN函数      |
 | :-----------------------  |:------------- |:----------|
 |host                       |服务器服务地址   |public String getHost()<br>public void setHost(String host)|
 |port                       |服务器服务端口   |public int getPort()<br>public void setPort(int host)|
