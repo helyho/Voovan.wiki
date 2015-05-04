@@ -99,7 +99,7 @@ public void onClose();
 ```
 - WebSocket关闭事件响应函数
 
-###二、HTTP Server使用举例
+###二、使用举例
 ```java
 //构造 HttpServer 对象
 HttpServer httpServer = HttpServer.newInstance();
