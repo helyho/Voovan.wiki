@@ -1,12 +1,14 @@
 HTTP服务类使用说明
 ============================
 ###一、类说明
-####1.HTTP服务类
-#####1.1类路径
+####1.架构图
+![架构图](http://d.hiphotos.baidu.com/shitu/pic/item/eaf81a4c510fd9f99437662b202dd42a2834a44b.jpg)
+####2.HTTP服务类
+#####2.1类路径
 ```java
 org.voovan.http.server.HttpServer
 ```
-#####1.2类方法说明
+#####2.2类方法说明
 - 构造函数
 ```java
 public HttpServer(WebServerConfig config) throws IOException
@@ -39,12 +41,12 @@ public void socket(String routeRegexPath, WebSocketBizHandler handler)
 - ***routeRegexPath:*** 服务路径正则匹配,不需要正则的^和$,系统会自动处理。
 - ***handler:*** WebSocketBizHandler对象的实例用来支持具体的WebSocket事件。
 
-####2.HTTP服务配置类
-#####2.1类路径
+####3.HTTP服务配置类
+#####3.1类路径
 ```java
 org.voovan.http.server.WebServerConfig
 ```
-#####2.2属性说明
+#####3.2属性说明
 HTTP服务配置类是一个Java BEAN.
 具体的 bean 属性有:
 
@@ -59,12 +61,12 @@ HTTP服务配置类是一个Java BEAN.
 |sessionTimeout             |Session 超时时间(m),默认30分钟 |public int getSessionTimeout()<br>public void setSessionTimeout(int host)|
 |keepAliveTimeout           |KeepAlive 超时时间(m),默认5分钟 |public int getKeepAliveTimeout()<br>public void setKeepAliveTimeout(int host)|
 
-####3.HTTP服务实现接口
-#####3.1接口路径
+####4.HTTP服务实现接口
+#####4.1接口路径
 ```java
 org.voovan.http.server.HttpBizHandler
 ```
-#####3.2函数说明
+#####4.2函数说明
 ```java
 public void Process(HttpRequest request,HttpResponse response) throws Exception
 ```
@@ -72,13 +74,13 @@ public void Process(HttpRequest request,HttpResponse response) throws Exception
 - ***request:*** HTTPServer 请求对象,对应的类`org.voovan.http.server.HttpRequest`。
 - ***response:*** HTTPServer 响应对象,对应的类`org.voovan.http.server.HttpResponse`。
 
-####4.WebSocket服务实现接口
-#####4.1接口路径
+####5.WebSocket服务实现接口
+#####5.1接口路径
 ```java
 org.voovan.http.server.websocket.WebSocketBizHandler
 ```
 
-#####3.2函数说明
+#####5.2函数说明
 ```java
 public void onOpen(HttpRequest upgradeRequest);
 ```
