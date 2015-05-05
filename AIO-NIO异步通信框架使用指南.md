@@ -82,7 +82,7 @@ public MessageSplitter messageSplitter()
 - ***返回值:*** 消息粘包分割器。
 
 ```java
-public void messageParter(MessageSplitter messageSplitter)
+public void messageSplitter(MessageSplitter messageSplitter)
 ```
 - 设置业务处理句柄。
 - ***handler:*** 业务处理句柄。
