@@ -2,7 +2,7 @@ HTTP服务类使用说明
 ============================
 ###一、类说明
 ####1. 架构图
-![架构图](http://d.hiphotos.baidu.com/shitu/pic/item/eaf81a4c510fd9f99437662b202dd42a2834a44b.jpg)
+![架构图](http://git.oschina.net/uploads/images/2015/0505/192305_1ee9b9b2_116083.jpeg)
 ####2.HTTP服务类
 #####2.1类路径
 ```java
