@@ -3,7 +3,7 @@ AIO/NIO异步通信框架使用指南
 
 ###一、类说明
 - **网络通信架构图**
-![架构图](http://f.hiphotos.baidu.com/shitu/pic/item/0824ab18972bd407e0d8e1bf7e899e510fb30950.jpg)
+![架构图](http://git.oschina.net/uploads/images/2015/0505/192342_05e4b3aa_116083.jpeg)
 
 - **网络通信集类**
 
