@@ -1,20 +1,27 @@
 HTTP服务类使用说明
 ============================
 ###一、类说明
-####1.架构图
+####1. 架构图
 ![架构图](http://d.hiphotos.baidu.com/shitu/pic/item/eaf81a4c510fd9f99437662b202dd42a2834a44b.jpg)
 ####2.HTTP服务类
 #####2.1类路径
 ```java
 org.voovan.http.server.HttpServer
 ```
-#####2.2类方法说明
+#####2.2 类方法说明
 - 构造函数
 ```java
 public HttpServer(WebServerConfig config) throws IOException
 ```
 - 构造HTTP服务对象
 - ***config:*** HTTP服务类的配置对象。
+
+- 配置文件构造实例
+```java
+public static HttpServer newInstance()
+```
+- 该方法会使用系统配置文件进行 HttpServer 的初始化。配置文件路径/Config目录下。
+
 
 - HTTP 方法响应函数
 ```java
@@ -41,12 +48,73 @@ public void socket(String routeRegexPath, WebSocketBizHandler handler)
 - ***routeRegexPath:*** 服务路径正则匹配,不需要正则的^和$,系统会自动处理。
 - ***handler:*** WebSocketBizHandler对象的实例用来支持具体的WebSocket事件。
 
-####3.HTTP服务配置类
-#####3.1类路径
+####3. HTTP服务配置文件
+Http 服务配置文件采用 JSON 的格式进行服务配置。
+#####3.1 服务配置文件
+**配置文件路径:** /Config/web.js
+```JSON
+{
+	//服务IP地址,默认0.0.0.0
+	"Host"   			: "0.0.0.0", 
+	//服务端口,默认8080
+	"Port"   			: 28080,		
+	//连接超时时间(ms),默认30000
+	"Timeout"			: 3000,
+	//上下文路径
+	"ContextPath"		: "/Users/helyho/Downloads",
+	//默认字符集,默认 UTF-8
+	"CharacterSet"		: "GB2312",
+	//Session 容器类,默认java.util.Hashtable
+	"SessionContainer"  : "java.util.Hashtable",
+	//Session 超时时间(m),默认30分钟
+	"SessionTimeout"    : 30,
+	//KeepAlive 超时时间(m),默认5分钟
+	"KeepAliveTimeout"  : 1
+}
+```
+#####3.2 MIME 类型配置文件
+**配置文件路径:** /Config/mime.js
+
+**配置方式:** "文件类型":"MIME 类型"
+```JSON
+{
+  "123": "application/vnd.lotus-1-2-3",
+  "3dml": "text/vnd.in3d.3dml",
+  "3ds": "image/x-3ds",
+  "3g2": "video/3gpp2",
+  "3gp": "video/3gpp",
+  ......
+}
+```
+#####3.3 异常类型配置文件
+**配置文件路径:** /Config/error.js
+```JSON
+{
+	/*
+	 * 说明:
+	 * 异常定义,这里会导向到定义的错误页面
+	 * 属性可以不必全部定义,他会使用默认值
+	 * StatusCode  默认值500
+	 * Page        默认值 Error.html
+	 * Description 默认值Java栈的信息
+	 */
+	
+	//静态文件访问未找到目标文件
+	"org.hocate.http.server.Exception.ResourceNotFound":{       //异常类
+		"StatusCode"	:404,                               //返回的错误码,默认值500
+		"Page"			:"Error.html",              //异常处理页面,默认值Error.html
+		"Description"	:"The request file is not found."   //错误描述信息,默认值Java栈的信息
+	}
+   ......
+}
+```
+
+####4.HTTP服务配置类
+#####4.1 类路径
 ```java
 org.voovan.http.server.WebServerConfig
 ```
-#####3.2属性说明
+#####4.2 属性说明
 HTTP服务配置类是一个Java BEAN.
 具体的 bean 属性有:
 
@@ -61,12 +129,12 @@ HTTP服务配置类是一个Java BEAN.
 |sessionTimeout             |Session 超时时间(m),默认30分钟 |public int getSessionTimeout()<br>public void setSessionTimeout(int host)|
 |keepAliveTimeout           |KeepAlive 超时时间(m),默认5分钟 |public int getKeepAliveTimeout()<br>public void setKeepAliveTimeout(int host)|
 
-####4.HTTP服务实现接口
-#####4.1接口路径
+####5. HTTP服务实现接口
+#####5.1 接口路径
 ```java
 org.voovan.http.server.HttpBizHandler
 ```
-#####4.2函数说明
+#####5.2 函数说明
 ```java
 public void Process(HttpRequest request,HttpResponse response) throws Exception
 ```
@@ -74,13 +142,13 @@ public void Process(HttpRequest request,HttpResponse response) throws Exception
 - ***request:*** HTTPServer 请求对象,对应的类`org.voovan.http.server.HttpRequest`。
 - ***response:*** HTTPServer 响应对象,对应的类`org.voovan.http.server.HttpResponse`。
 
-####5.WebSocket服务实现接口
-#####5.1接口路径
+####6. WebSocket服务实现接口
+#####6.1 接口路径
 ```java
 org.voovan.http.server.websocket.WebSocketBizHandler
 ```
 
-#####5.2函数说明
+#####6.2 函数说明
 ```java
 public void onOpen(HttpRequest upgradeRequest);
 ```
