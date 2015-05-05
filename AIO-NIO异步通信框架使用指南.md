@@ -41,7 +41,7 @@ AIO/NIO异步通信框架使用指南
 
 | 类路径                             |说明                   |
 | ----------------------------------|--------------        |
-|org.voovan.network.MessageParter   |Socket 消息截断类       |
+|org.voovan.network.MessageSplitter   |Socket 消息截断类       |
 
 ###二、类方法说明
 ####2.1 网络通信类使用说明
@@ -76,13 +76,13 @@ public void handler(IoHandler handler)
 - ***handler:*** 消息粘包分割器。
 
 ```java
-public MessageParter messageParter()
+public MessageSplitter messageSplitter()
 ```
 - 获取消息粘包分割器。
 - ***返回值:*** 消息粘包分割器。
 
 ```java
-public void messageParter(MessageParter messageParter)
+public void messageParter(MessageSplitter messageSplitter)
 ```
 - 设置业务处理句柄。
 - ***handler:*** 业务处理句柄。
@@ -249,13 +249,13 @@ public Object encode(IoSession session,Object object)
 - ***object:*** 发送到缓冲区的对象,如果是第一个过滤器是onRecive返回的对象。
 
 #####2.1.6 消息分割判断类
-`org.voovan.network.MessageParter`
+`org.voovan.network.MessageSplitter`
 ######判断消息是否可分割，用于截断消息，解决消息粘包的问题（代码中包含 HTTP协议,字符串换行,定长报文的粘包实现）。
 **消息粘包有两种截断方式:**
  - 1.消息截断器生效，则返回报文。
  - 2.消息读取时间超时,例如设置5s,则连续5秒内没有读取到有用的消息则返回报文。
 ```java
-public boolean canPartition(IoSession session,byte[] buffer,int elapsedtime);
+public boolean canSplite(IoSession session,byte[] buffer,int elapsedtime);
 ```
 - 过滤器解密函数,接收事件(onRecive)前调用。
 - ***session:*** Socket 会话对象。
@@ -266,10 +266,10 @@ public boolean canPartition(IoSession session,byte[] buffer,int elapsedtime);
 ######这里使用AIO举例,NIO的例子使用类似于 AIO 的列子
 #####3.1 过滤器类使用举例
 ```java
-package org.voovan.network.messageparter;
+package org.voovan.network.messagesplitter;
 
 import org.voovan.network.IoSession;
-import org.voovan.network.MessageParter;
+import org.voovan.network.MessageSplitter;
 
 /**
  * 按换行对消息分割
@@ -277,10 +277,10 @@ import org.voovan.network.MessageParter;
  * @author helyho
  *
  */
-public class StringLineParter implements MessageParter {
+public class LineMessageSplitter implements MessageSplitter {
 
 	@Override
-	public boolean canPartition(IoSession session, byte[] buffer, int elapsedtime) {
+	public boolean canSplite(IoSession session, byte[] buffer, int elapsedtime) {
                 //遍历每个字节,查找到换行符则返回true标识可以分割.
 		for(int i=0;i<buffer.length;i++){
 			if(buffer[i]=='\r' || buffer[i]=='\n'){
