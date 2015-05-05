@@ -8,6 +8,7 @@ HTTP服务类使用说明
 ```java
 org.voovan.http.server.HttpServer
 ```
+
 #####2.2 类方法说明
 - 构造函数
 ```java
@@ -90,20 +91,11 @@ Http 服务配置文件采用 JSON 的格式进行服务配置。
 **配置文件路径:** /Config/error.js
 ```JSON
 {
-	/*
-	 * 说明:
-	 * 异常定义,这里会导向到定义的错误页面
-	 * 属性可以不必全部定义,他会使用默认值
-	 * StatusCode  默认值500
-	 * Page        默认值 Error.html
-	 * Description 默认值Java栈的信息
-	 */
-	
 	//静态文件访问未找到目标文件
 	"org.hocate.http.server.Exception.ResourceNotFound":{       //异常类
-		"StatusCode"	:404,                               //返回的错误码,默认值500
-		"Page"			:"Error.html",              //异常处理页面,默认值Error.html
-		"Description"	:"The request file is not found."   //错误描述信息,默认值Java栈的信息
+		"StatusCode"	:404,                                   //返回的错误码,默认值500
+		"Page"			:"Error.html",                          //异常处理页面,默认值Error.html
+		"Description"	:"The request file is not found."       //错误描述信息,默认值Java栈的信息
 	}
    ......
 }
