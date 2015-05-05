@@ -251,7 +251,9 @@ public Object encode(IoSession session,Object object)
 #####2.1.6 消息分割判断类
 `org.voovan.network.MessageParter`
 ######判断消息是否可分割，用于截断消息，解决消息粘包的问题（代码中包含 HTTP协议,字符串换行,定长报文的粘包实现）。
-
+**消息粘包有两种截断方式:**
+ - 1.消息截断器生效，则返回报文。
+ - 2.消息读取时间超时,例如设置5s,则连续5秒内没有读取到有用的消息则返回报文。
 ```java
 public boolean canPartition(IoSession session,byte[] buffer,int elapsedtime);
 ```
