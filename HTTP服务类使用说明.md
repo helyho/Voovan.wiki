@@ -169,7 +169,7 @@ public void onClose();
 
 ###二、使用举例
 ```java
-//构造 HttpServer 对象
+//构造 HttpServer 对象,使用配置文件的配置构造一个 HTTPServer,也可以使用默认构造函数构造.
 HttpServer httpServer = HttpServer.newInstance();
 			
 //普通 GET 请求样例
