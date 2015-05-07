@@ -5,4 +5,5 @@
 - [数据库类使用指南](https://github.com/helyho/Voovan/wiki/%E6%95%B0%E6%8D%AE%E5%BA%93%E7%B1%BB%E4%BD%BF%E7%94%A8%E6%8C%87%E5%8D%97)
 - [动态编译使用指南](https://github.com/helyho/Voovan/wiki/%E5%8A%A8%E6%80%81%E7%BC%96%E8%AF%91%E4%BD%BF%E7%94%A8%E6%8C%87%E5%8D%97)
 - [工具类使用指南](https://github.com/helyho/Voovan/wiki/%E5%B7%A5%E5%85%B7%E7%B1%BB%E4%BD%BF%E7%94%A8%E6%8C%87%E5%8D%97)
-- [日志工具类使用指南](https://github.com/helyho/Voovan/wiki/%E5%B7%A5%E5%85%B7%E7%B1%BB%E4%BD%BF%E7%94%A8%E6%8C%87%E5%8D%97#%E4%BA%8C%E6%97%A5%E5%BF%97%E5%B7%A5%E5%85%B7%E7%B1%BB)
+ - [日志工具类](https://github.com/helyho/Voovan/wiki/%E5%B7%A5%E5%85%B7%E7%B1%BB%E4%BD%BF%E7%94%A8%E6%8C%87%E5%8D%97#%E4%BA%8C%E6%97%A5%E5%BF%97%E5%B7%A5%E5%85%B7%E7%B1%BB)
+  - [JSON序列化工具类](https://github.com/helyho/Voovan/wiki/%E5%B7%A5%E5%85%B7%E7%B1%BB%E4%BD%BF%E7%94%A8%E6%8C%87%E5%8D%97#%E4%BA%8Cjson-%E5%BA%8F%E5%88%97%E5%8C%96%E5%B7%A5%E5%85%B7%E7%B1%BB)
