@@ -75,6 +75,11 @@ Http 服务配置文件采用 JSON 的格式进行服务配置。
 	"Gzip"              : off   
 }
 ```
+也可以通过自己构造org.voovan.http.server.WebServerConfig对象来通过带参数的构造方法初始化HttpServer，带参数的构造方法如下:
+```java
+public HttpServer(WebServerConfig config) throws IOException
+```
+
 #####3.2 MIME 类型配置文件
 **配置文件路径:** /Config/mime.js
 
