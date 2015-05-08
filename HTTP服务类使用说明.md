@@ -70,7 +70,9 @@ Http 服务配置文件采用 JSON 的格式进行服务配置。
 	//Session 超时时间(m),默认30分钟
 	"SessionTimeout"    : 30,
 	//KeepAlive 超时时间(m),默认5分钟
-	"KeepAliveTimeout"  : 1
+	"KeepAliveTimeout"  : 1,
+	//是否启用Gzip压缩
+	"Gzip"              : off   
 }
 ```
 #####3.2 MIME 类型配置文件
