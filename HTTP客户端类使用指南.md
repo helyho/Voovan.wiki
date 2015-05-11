@@ -61,6 +61,8 @@ public Response Connect() throws Exception
  - 发送HTTP请求。
  - ***返回值:*** Response对象。
 
+------------------------
+
 ###二、使用举例
 #####1.HTTP的GET方法用例
 ```java
