@@ -53,7 +53,7 @@ AIO/NIO异步通信框架使用指南
 
 ###二、类方法说明
 ####2.1 网络通信类使用说明
-######由于基于 AIO 和 NIO 通信的服务端类、客户端类、会话类暴露的方法都是相同,这里就只作一次说明,以下代码中*可以使用 A 和 N,分别代表 AioServerSocket 和 NioServerSocket。以下其他类似函数中*号的使用是类似的。
+######由于基于 AIO 和 NIO 通信的服务端类、客户端类、会话类暴露的方法都是相同,这里就只作一次说明,以下代码中`*`可以使用 A 和 N,分别代表 AioServerSocket 和 NioServerSocket。以下其他类似函数中`*`号的使用是类似的。
 
 #####2.1.1 Socket连接上下文类
 `org.voovan.network.SocketContext`
