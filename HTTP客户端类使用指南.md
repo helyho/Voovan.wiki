@@ -66,34 +66,39 @@ public Response Connect() throws Exception
 ###二、使用举例
 #####1.HTTP的GET方法用例
 ```java
-HttpClient getClient = new HttpClient("http://www.baidu.com/s");
-getClient.setMethod("GET");                   //设置请求方法 GET
-getClient.putParameters("wd", "测试");         //设置请求参数,baidu搜索关键字
-Response response = getClient.Connect();      //连接并获取请求
-Logger.simple(response.body().toString());    //打印响应的内容
+HttpClient getClient = new HttpClient("http://webserver.voovan.com","GB2312");
+//链式掉用
+Response response  = getClient.setMethod("GET")      //设置请求方法 GET
+	                  .putParameters("name", "测试")  //设置请求参数
+	                  .putParameters("age", "32")    //设置请求参数
+	                  .connect();                    //连接并获取请求
+Logger.simple(response.body().toString());           //输出响应的内容
+
 ```
 - 运行后输出HTTP GET 请求返回的响应代码。
 
 #####2.HTTP的POST方法用例
 这里请求的 Content-Type: application/x-www-form-urlencoded
 ```java
-HttpClient postClient = new HttpClient("http://dig.chouti.com/login");
-postClient.setMethod("POST");                  //设置请求方法 POST
-postClient.putParameters("jid", "helyho");     //设置请求参数,抽屉网登录用户名
-postClient.putParameters("password", "****");  //设置请求参数,抽屉网登录密码
-Response response = postClient.Connect();      //连接并获取请求
-Logger.simple(response.body().toString());     //打印响应的内容
+HttpClient postClient = new HttpClient("http://webserver.voovan.com","GB2312");
+Response response = postClient.setMethod("POST")             //设置请求方法 POST
+					.putParameters("name", "测试")            //设置请求参数
+					.putParameters("age", "32")              //设置请求参数
+					.connect();                              //连接并获取请求
+Logger.simple(response.body().getBodyString("GB2312"));      //输出响应的内容
 ```
 - 运行后输出HTTP POST请求返回的响应代码。
 
 #####3.HTTP的POST方法用例
 这里请求的 Content-Type: multipart/form-data
-```java
-HttpClient mpClient = new HttpClient("http://127.0.0.1:28080");
-mpClient.setMethod("POST");                     //设置请求方法 POST
-Part part = new Part("name","测试");             //构造Part对象用于为multipart的 POST 传递参数
-mpClient.addPart(part);		                    //为HTTPClient设置 Part 对象
-Response response = mpClient.Connect();         //连接并获取请求
-Logger.simple(response.body().toString());      //打印响应的内容
+```java 
+
+HttpClient mpClient = new HttpClient("http://webserver.voovan.com:28080");
+Response response = mpClient.setMethod("POST")                //设置请求方法 POST
+					.addPart(new Part("name","测试","GB2312")) //构造Part对象用于为multipart的 POST 传递参数
+					.addPart(new Part("age","23","GB2312"))   //构造Part对象用于为multipart的 POST 传递参数
+					.connect();                               //连接并获取请求
+Logger.simple(response.body().getBodyString("GB2312"));       //输出响应的内容
+
 ```
 - 运行后输出HTTP POST请求返回的响应代码。
