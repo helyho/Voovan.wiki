@@ -240,8 +240,9 @@ httpServer.socket("/websocket", new WebSocketBizHandler() {
 	
 	@Override
 	public ByteBuffer onRecived(HttpRequest upgradeRequest, ByteBuffer message) {
-		Logger.info(new String(message.array()));
-		String msg = "This is server message. Client message: \r\n\t\""+new String(message.array())+"\"";
+                //收到的消息
+		String msg = new String(message.array());
+                //返回消息
 		return ByteBuffer.wrap(msg.getBytes());
 	}
 	
