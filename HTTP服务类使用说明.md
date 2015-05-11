@@ -138,7 +138,7 @@ HTTP服务配置类是一个Java BEAN.
 |sessionTimeout             |Session 超时时间(m),默认30分钟 |public int getSessionTimeout()<br>public void setSessionTimeout(int host)|
 |keepAliveTimeout           |KeepAlive 超时时间(m),默认5分钟 |public int getKeepAliveTimeout()<br>public void setKeepAliveTimeout(int host)|
 
-####5. HTTP服务实现接口
+####5. HTTP服务业务接口
 #####5.1 接口路径
 ```java
 org.voovan.http.server.HttpBizHandler
@@ -151,13 +151,29 @@ public void Process(HttpRequest request,HttpResponse response) throws Exception
 - ***request:*** HTTPServer 请求对象,对应的类`org.voovan.http.server.HttpRequest`。
 - ***response:*** HTTPServer 响应对象,对应的类`org.voovan.http.server.HttpResponse`。
 
-####6. WebSocket服务实现接口
+####6. HTTP服务过滤器接口
 #####6.1 接口路径
+```java
+org.voovan.http.server.HttpBizFilter
+```
+#####6.2 函数说明
+```java
+public void doFilter(FilterConfig filterConfig, HttpRequest request, HttpResponse response)
+```
+- 业务请求会调用用户实现的这个类
+- ***filterConfig:*** 过滤器配置类,对应的类`org.voovan.http.server.WebConfig.FilterConfig`。
+- ***request:*** HTTPServer 请求对象,对应的类`org.voovan.http.server.HttpRequest`。
+- ***response:*** HTTPServer 响应对象,对应的类`org.voovan.http.server.HttpResponse`。
+
+`filterConfig对象中可以获取过滤器名称,过滤器类定义,过滤器参数,具体使用请参看类定义。`
+
+####7. WebSocket服务实现接口
+#####7.1 接口路径
 ```java
 org.voovan.http.server.websocket.WebSocketBizHandler
 ```
 
-#####6.2 函数说明
+#####7.2 函数说明
 ```java
 public void onOpen(HttpRequest upgradeRequest);
 ```
