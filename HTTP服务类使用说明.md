@@ -72,7 +72,17 @@ Http 服务配置文件采用 JSON 的格式进行服务配置。
 	//KeepAlive 超时时间(m),默认5分钟
 	"KeepAliveTimeout"  : 1,
 	//是否启用Gzip压缩
-	"Gzip"              : off   
+	"Gzip"              : off  ,
+        // 过滤器 先执行filter1, 后执行filter2
+	"Filter":[
+                  //过滤器定义
+		          {
+		        	  "Name"      : "filter1",      //过滤器名称,必选
+		        	  "ClassName" : "org.voovan.test.http.HttpBizFilterTest",  //过滤器类,必选
+		        	  "Encoding"  : "UTF-8",        //过滤器参数,下一行 Action 也是参数
+		        	  "Action"    : "pass"      },
+                      ......
+	          ]
 }
 ```
 也可以通过自己构造org.voovan.http.server.WebServerConfig对象来通过带参数的构造方法初始化HttpServer，带参数的构造方法如下:
