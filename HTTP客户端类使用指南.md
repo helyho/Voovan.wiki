@@ -81,6 +81,7 @@ Logger.simple(response.body().toString());           //输出响应的内容
 这里请求的 Content-Type: application/x-www-form-urlencoded
 ```java
 HttpClient postClient = new HttpClient("http://webserver.voovan.com","GB2312");
+//链式掉用
 Response response = postClient.setMethod("POST")             //设置请求方法 POST
 					.putParameters("name", "测试")            //设置请求参数
 					.putParameters("age", "32")              //设置请求参数
@@ -92,8 +93,8 @@ Logger.simple(response.body().getBodyString("GB2312"));      //输出响应的�
 #####3.HTTP的POST方法用例
 这里请求的 Content-Type: multipart/form-data
 ```java 
-
 HttpClient mpClient = new HttpClient("http://webserver.voovan.com:28080");
+//链式掉用
 Response response = mpClient.setMethod("POST")                //设置请求方法 POST
 					.addPart(new Part("name","测试","GB2312")) //构造Part对象用于为multipart的 POST 传递参数
 					.addPart(new Part("age","23","GB2312"))   //构造Part对象用于为multipart的 POST 传递参数
