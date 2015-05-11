@@ -3,6 +3,9 @@ HTTP服务类使用说明
 ###一、类说明
 ####1. 架构图
 ![架构图](http://git.oschina.net/uploads/images/2015/0505/192305_1ee9b9b2_116083.jpeg)
+
+------------------------
+
 ####2.HTTP服务类
 #####2.1类路径
 ```java
@@ -48,6 +51,8 @@ public void socket(String routeRegexPath, WebSocketBizHandler handler)
 - 为WebSocket方法提供服务。
 - ***routeRegexPath:*** 服务路径正则匹配,不需要正则的^和$,系统会自动处理。
 - ***handler:*** WebSocketBizHandler对象的实例用来支持具体的WebSocket事件。
+
+------------------------
 
 ####3. HTTP服务配置文件
 Http 服务配置文件采用 JSON 的格式进行服务配置。
@@ -118,6 +123,8 @@ public HttpServer(WebServerConfig config) throws IOException
 }
 ```
 
+------------------------
+
 ####4.HTTP服务配置类
 #####4.1 类路径
 ```java
@@ -138,6 +145,8 @@ HTTP服务配置类是一个Java BEAN.
 |sessionTimeout             |Session 超时时间(m),默认30分钟 |public int getSessionTimeout()<br>public void setSessionTimeout(int host)|
 |keepAliveTimeout           |KeepAlive 超时时间(m),默认5分钟 |public int getKeepAliveTimeout()<br>public void setKeepAliveTimeout(int host)|
 
+------------------------
+
 ####5. HTTP服务业务接口
 #####5.1 接口路径
 ```java
@@ -150,6 +159,8 @@ public void Process(HttpRequest request,HttpResponse response) throws Exception
 - 业务请求会调用用户实现的这个类
 - ***request:*** HTTPServer 请求对象,对应的类`org.voovan.http.server.HttpRequest`。
 - ***response:*** HTTPServer 响应对象,对应的类`org.voovan.http.server.HttpResponse`。
+
+------------------------
 
 ####6. HTTP服务过滤器接口
 #####6.1 接口路径
@@ -173,6 +184,8 @@ public void doFilter(FilterConfig filterConfig, HttpRequest request, HttpRespons
 org.voovan.http.server.websocket.WebSocketBizHandler
 ```
 
+------------------------
+
 #####7.2 函数说明
 ```java
 public void onOpen(HttpRequest upgradeRequest);
@@ -191,6 +204,8 @@ public ByteBuffer onRecived(HttpRequest upgradeRequest,ByteBuffer message);
 public void onClose();
 ```
 - WebSocket关闭事件响应函数
+
+------------------------
 
 ###二、使用举例
 ```java
