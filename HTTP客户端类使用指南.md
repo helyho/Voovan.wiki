@@ -1,5 +1,6 @@
 HTTP客户端类使用指南
 ========================
+可实现一次 Socket 连接多次不断的发送 Http 请求.
 
 ###一、类说明
 ####类路径：
@@ -82,6 +83,7 @@ Response response  = getClient.setMethod("GET")      //设置请求方法 GET
 	                  .putParameters("age", "32")    //设置请求参数
 	                  .send();                    //连接并获取请求
 Logger.simple(response.body().toString());           //输出响应的内容
+mpClient.close();
 
 ```
 - 运行后输出HTTP GET 请求返回的响应代码。
@@ -96,6 +98,7 @@ Response response = postClient.setMethod("POST")             //设置请求方�
 					.putParameters("age", "32")              //设置请求参数
 					.send();                              //连接并获取请求
 Logger.simple(response.body().getBodyString("GB2312"));      //输出响应的内容
+mpClient.close();
 ```
 - 运行后输出HTTP POST请求返回的响应代码。
 
@@ -109,6 +112,6 @@ Response response = mpClient.setMethod("POST")                //设置请求方�
 					.addPart(new Part("age","23","GB2312"))   //构造Part对象用于为multipart的 POST 传递参数
 					.send();                               //连接并获取请求
 Logger.simple(response.body().getBodyString("GB2312"));       //输出响应的内容
-
+mpClient.close();
 ```
 - 运行后输出HTTP POST请求返回的响应代码。
