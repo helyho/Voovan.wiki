@@ -83,7 +83,7 @@ Response response  = getClient.setMethod("GET")      //设置请求方法 GET
 	                  .putParameters("age", "32")    //设置请求参数
 	                  .send();                    //连接并获取请求
 Logger.simple(response.body().toString());           //输出响应的内容
-mpClient.close();
+getClient.close();
 
 ```
 - 运行后输出HTTP GET 请求返回的响应代码。
@@ -98,7 +98,7 @@ Response response = postClient.setMethod("POST")             //设置请求方�
 					.putParameters("age", "32")              //设置请求参数
 					.send();                              //连接并获取请求
 Logger.simple(response.body().getBodyString("GB2312"));      //输出响应的内容
-mpClient.close();
+postClient.close();
 ```
 - 运行后输出HTTP POST请求返回的响应代码。
 
