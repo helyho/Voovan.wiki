@@ -56,8 +56,17 @@ public Map<String,Object> getParameters()
 
 #####7.HTTP请求发送
 ```java
-public Response Connect() throws Exception
+public Response Send() throws Exception
 ```
+ - 发送HTTP请求,默认访问域名根。
+ - ***返回值:*** Response对象。
+
+#####7.HTTP请求发送
+```java
+public Response Send(String urlString) throws Exception
+```
+ - ***urlString:*** 相对于主机的相对 URL 路径,用于一次连接主机多次请求操作.
+    例如:访问的网址是 `http://www.baid.com/s` ,那么构造 HttpClient 时使用`http://www.baid.com/`作为参数,调用 send 时使用`/s`作为参数。
  - 发送HTTP请求。
  - ***返回值:*** Response对象。
 
@@ -71,7 +80,7 @@ HttpClient getClient = new HttpClient("http://webserver.voovan.com","GB2312");
 Response response  = getClient.setMethod("GET")      //设置请求方法 GET
 	                  .putParameters("name", "测试")  //设置请求参数
 	                  .putParameters("age", "32")    //设置请求参数
-	                  .connect();                    //连接并获取请求
+	                  .send();                    //连接并获取请求
 Logger.simple(response.body().toString());           //输出响应的内容
 
 ```
