@@ -60,34 +60,40 @@ Http 服务配置文件采用 JSON 的格式进行服务配置。
 **配置文件路径:** /Config/web.js
 ```JSON
 {
-	//服务IP地址,默认0.0.0.0
+	// 服务 IP 地址,默认0.0.0.0
 	"Host"   			: "0.0.0.0", 
-	//服务端口,默认8080
+	// 服务端口,默认8080
 	"Port"   			: 28080,		
-	//连接超时时间(ms),默认30000
-	"Timeout"			: 3000,
-	//上下文路径
-	"ContextPath"		: "/Users/helyho/Downloads",
-	//默认字符集,默认 UTF-8
+	// 连接超时时间(s),默认30秒
+	"Timeout"			: 30,
+	// 上下文路径
+	"ContextPath"		: "/Users/helyho/Downloads",// /home/helyho/HttpServerDemo/WebApp
+	// 默认字符集,默认 UTF-8
 	"CharacterSet"		: "GB2312",
-	//Session 容器类,默认java.util.Hashtable
+	// Session 容器类,默认java.util.Hashtable
 	"SessionContainer"  : "java.util.Hashtable",
-	//Session 超时时间(m),默认30分钟
+	// Session 会话超时时间(m),默认30分钟
 	"SessionTimeout"    : 30,
-	//KeepAlive 超时时间(m),默认5分钟
-	"KeepAliveTimeout"  : 1,
-	//是否启用Gzip压缩
-	"Gzip"              : off  ,
-        // 过滤器 先执行filter1, 后执行filter2
+	// KeepAlive 超时时间(s),默认5秒 (该参数同样会被应用到 WebSocket 的连接保持上)
+	"KeepAliveTimeout"  : 5,
+	// 是否启用Gzip压缩
+	"Gzip"              : "on",
+	// 过滤器 先执行filter1, 后执行filter2
+	
+	
 	"Filter":[
-                  //过滤器定义
 		          {
-		        	  "Name"      : "filter1",      //过滤器名称,必选
-		        	  "ClassName" : "org.voovan.test.http.HttpBizFilterTest",  //过滤器类,必选
-		        	  "Encoding"  : "UTF-8",        //过滤器参数,下一行 Action 也是参数
+		        	  "Name"      : "filter1",
+		        	  "ClassName" : "org.voovan.test.http.HttpBizFilterTest",
+		        	  "Encoding"  : "UTF-8",
 		        	  "Action"    : "pass"      },
-                      ......
+		          {
+		        	  "Name"      : "filter2",
+		        	  "ClassName" : "org.voovan.test.http.HttpBizFilterTest",
+		        	  "Encoding"  : "UTF-8",
+		        	  "Action"    : "pass"      }
 	          ]
+	
 }
 ```
 也可以通过自己构造org.voovan.http.server.WebServerConfig对象来通过带参数的构造方法初始化HttpServer，带参数的构造方法如下:
