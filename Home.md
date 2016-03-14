@@ -1,3 +1,7 @@
+`由于 GITHUB 被GFW墙了,现将所有帮助文档迁移到 GIT@OSC .`
+ >[GIT@OSC Wiki 入口](https://git.oschina.net/helyho/Voovan/wikis/home)
+
+
 ###入门教程
 - [AIO/NIO异步框架使用指南](https://github.com/helyho/Voovan/wiki/AIO-NIO%E5%BC%82%E6%AD%A5%E9%80%9A%E4%BF%A1%E6%A1%86%E6%9E%B6%E4%BD%BF%E7%94%A8%E6%8C%87%E5%8D%97)
 - [HTTP客户端类使用指南](https://github.com/helyho/Voovan/wiki/HTTP%E5%AE%A2%E6%88%B7%E7%AB%AF%E7%B1%BB%E4%BD%BF%E7%94%A8%E6%8C%87%E5%8D%97)
